@@ -484,7 +484,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- MODAL 4: เติมเครดิต (แนบสลิป / QR Code)                              -->
+    <!-- MODAL 4: เติมเครดิต (แนบสลิป / QR Code)                             -->
     <!-- ===================================================================== -->
     <div id="topupModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
         <div class="navy-card rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-5 sm:p-6 space-y-4 relative">
@@ -492,7 +492,7 @@
                 <i data-lucide="x" class="w-4 h-4"></i>
             </button>
 
-            <h3 class="font-cute font-bold text-xl text-[#001166] flex items-center gap-2">
+            <h3 class="font-cute font-bold text-xl text-[#001166] flex items-center gap-2 pr-8">
                 <i data-lucide="wallet" class="w-5 h-5"></i>
                 <span>เติมเครดิตเข้าบัญชี</span>
             </h3>
@@ -519,7 +519,7 @@
                     <label class="block font-bold mb-1">แนบรูปสลิปการโอนเงิน *</label>
                     <input type="file" id="topupSlipFile" accept="image/*" required class="w-full px-3 py-2 rounded-2xl bg-[#F6F0E4] border border-[#001166]/40">
                 </div>
-                <button type="submit" class="w-full navy-btn py-3 rounded-2xl font-bold text-sm cursor-pointer">
+                <button type="submit" id="topupSubmitBtn" class="w-full navy-btn py-3 rounded-2xl font-bold text-sm cursor-pointer">
                     แจ้งโอนเงิน / ส่งสลิปเติมเครดิต
                 </button>
             </form>
@@ -695,7 +695,14 @@
 
                 <!-- แท็บ 3: อนุมัติเติมเงิน -->
                 <div id="adminPane_topups" class="hidden space-y-3">
-                    <div class="font-bold text-sm text-[#001166]">รายการแจ้งโอนเติมเครดิต</div>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="font-bold text-sm text-[#001166]">รายการแจ้งโอนเติมเครดิต</div>
+                        <div class="flex items-center gap-1.5 text-xs">
+                            <span class="font-bold text-[#001166]/80">รูปแบบเติมเงิน:</span>
+                            <button type="button" id="topupTabModeAuto" onclick="setGlobalTopupMode('auto')" class="px-3 py-1 rounded-full font-bold cursor-pointer">เติมยอดเงินอัตโนมัติ</button>
+                            <button type="button" id="topupTabModeManual" onclick="setGlobalTopupMode('manual')" class="px-3 py-1 rounded-full font-bold cursor-pointer">การอนุมัติเครดิต</button>
+                        </div>
+                    </div>
                     <div id="adminTopupsList" class="space-y-3"></div>
                 </div>
 
@@ -711,41 +718,34 @@
                         <div class="font-bold text-sm text-[#001166]">ตั้งค่าข้อมูลร้านและบัญชีรับโอน</div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="block font-bold mb-1">X (Twitter)</label>
-                                <input type="text" id="setTwitterId" placeholder="@paikaonakub" class="w-full px-3 py-2 rounded-xl bg-[#FDF9F2] border border-[#001166]/40">
+                                <label class="block font-bold mb-1">ชื่อร้าน</label>
+                                <input type="text" id="setStoreName" placeholder="Paikao2shop" class="w-full px-3 py-2 rounded-xl bg-[#FDF9F2] border border-[#001166]/40">
                             </div>
                             <div>
-                                <label class="block font-bold mb-1">รูป QR Code รับเงิน (URL)</label>
-                                <input type="url" id="setQrImageUrl" class="w-full px-3 py-2 rounded-xl bg-[#FDF9F2] border border-[#001166]/40">
+                                <label class="block font-bold mb-1">รูปโลโก้ร้าน (URL)</label>
+                                <input type="url" id="setLogoUrl" class="w-full px-3 py-2 rounded-xl bg-[#FDF9F2] border border-[#001166]/40">
                             </div>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="block font-bold mb-1">Line ร้าน</label>
-                                <input type="text" id="setShopLineId" placeholder="@391wgvdp" class="w-full px-3 py-2 rounded-xl bg-[#FDF9F2] border border-[#001166]/40">
+                                <label class="block font-bold mb-1">ระบบเติมเครดิตของร้าน</label>
+                                <select id="setTopupApprovalMode" class="w-full px-3 py-2 rounded-xl bg-[#FDF9F2] border border-[#001166]/40 font-bold">
+                                    <option value="auto">เติมยอดเงินอัตโนมัติ (เข้าทันทีหลังแนบสลิป)</option>
+                                    <option value="manual">การอนุมัติเครดิต (แอดมินตรวจสอบอนุมัติ)</option>
+                                </select>
                             </div>
                             <div>
-                                <label class="block font-bold mb-1">ลิงก์ติดต่อ Line</label>
-                                <input type="url" id="setContactUrl" placeholder="https://lin.ee/pD7zVXa" class="w-full px-3 py-2 rounded-xl bg-[#FDF9F2] border border-[#001166]/40">
+                                <label class="block font-bold mb-1">X (Twitter)</label>
+                                <input type="text" id="setTwitterId" placeholder="@paikaonakub" class="w-full px-3 py-2 rounded-xl bg-[#FDF9F2] border border-[#001166]/40">
                             </div>
                         </div>
                         <div>
                             <label class="block font-bold mb-1">คำโปรย / ประกาศร้าน</label>
                             <input type="text" id="setAnnouncement" class="w-full px-3 py-2 rounded-xl bg-[#FDF9F2] border border-[#001166]/40">
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            <div>
-                                <label class="block font-bold mb-1">ชื่อบัญชีรับโอน</label>
-                                <input type="text" id="setBankAccountName" class="w-full px-3 py-2 rounded-xl bg-[#FDF9F2] border border-[#001166]/40">
-                            </div>
-                            <div>
-                                <label class="block font-bold mb-1">ธนาคาร &amp; เลขบัญชี</label>
-                                <input type="text" id="setBankNameAndNumber" class="w-full px-3 py-2 rounded-xl bg-[#FDF9F2] border border-[#001166]/40">
-                            </div>
-                            <div>
-                                <label class="block font-bold mb-1">เบอร์ TrueMoney Wallet</label>
-                                <input type="text" id="setTrueWalletNumber" class="w-full px-3 py-2 rounded-xl bg-[#FDF9F2] border border-[#001166]/40">
-                            </div>
+                        <div>
+                            <label class="block font-bold mb-1">ลิงก์เพลงพื้นหลังขณะเล่นเว็บไซต์ (MP3 URL)</label>
+                            <input type="url" id="setBgMusicUrl" placeholder="https://example.com/song.mp3" class="w-full px-3 py-2 rounded-xl bg-[#FDF9F2] border border-[#001166]/40">
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div>
@@ -754,11 +754,11 @@
                             </div>
                             <div>
                                 <label class="block font-bold mb-1">LINE ร้าน</label>
-                                <input type="text" id="setShopLineId" class="w-full px-3 py-2 rounded-xl bg-[#FDF9F2] border border-[#001166]/40">
+                                <input type="text" id="setShopLineId" placeholder="@391wgvdp" class="w-full px-3 py-2 rounded-xl bg-[#FDF9F2] border border-[#001166]/40">
                             </div>
                             <div>
                                 <label class="block font-bold mb-1">ลิงก์ติดต่อ LINE</label>
-                                <input type="url" id="setContactUrl" class="w-full px-3 py-2 rounded-xl bg-[#FDF9F2] border border-[#001166]/40">
+                                <input type="url" id="setContactUrl" placeholder="https://lin.ee/pD7zVXa" class="w-full px-3 py-2 rounded-xl bg-[#FDF9F2] border border-[#001166]/40">
                             </div>
                         </div>
                         <div class="flex flex-wrap gap-2 pt-2">
@@ -1934,7 +1934,7 @@
         }
 
         // =========================================================================
-        // ระบบเติมเครดิต (Topup)
+        // ระบบเติมเครดิต (Topup - ตั้งค่าโหมดอัตโนมัติ/อนุมัติเครดิตในหน้าแอดมิน)
         // =========================================================================
         function openTopupModal() {
             if (!currentUser) {
@@ -1955,6 +1955,7 @@
                 return;
             }
 
+            const isAutoMode = (storeData.settings.topupApprovalMode || 'manual') === 'auto';
             const reader = new FileReader();
             reader.onload = function (ev) {
                 const topupObj = {
@@ -1962,15 +1963,29 @@
                     username: currentUser.username,
                     amount,
                     slipImage: ev.target.result,
-                    status: 'pending',
+                    method: isAutoMode ? 'auto' : 'manual',
+                    status: isAutoMode ? 'approved' : 'pending',
                     createdAt: new Date().toLocaleString('th-TH')
                 };
                 storeData.topupLogs.unshift(topupObj);
+
+                if (isAutoMode) {
+                    const userObj = storeData.users.find(u => u.username === currentUser.username);
+                    if (userObj) {
+                        userObj.balance = Number(userObj.balance || 0) + amount;
+                    }
+                }
+
                 saveStoreData();
                 syncToGoogleSheet(true);
+                updateAuthUI();
                 e.target.reset();
                 closeModal('topupModal');
-                showToast('ส่งสลิปเติมเครดิตเรียบร้อยแล้ว รอแอดมินตรวจสอบสักครู่นะคะ ♡');
+                if (isAutoMode) {
+                    showToast(`เติมเครดิตสำเร็จ +${amount.toFixed(2)} ฿ เครดิตเข้าบัญชีเรียบร้อยแล้วค่ะ ♡`);
+                } else {
+                    showToast('ส่งสลิปเติมเครดิตเรียบร้อยแล้ว รอแอดมินตรวจสอบอนุมัติสักครู่นะคะ ♡');
+                }
             };
             reader.readAsDataURL(fileInput.files[0]);
         }
@@ -2489,7 +2504,29 @@
         }
 
         // --- แท็บอนุมัติเติมเงิน ---
+        function setGlobalTopupMode(mode) {
+            storeData.settings.topupApprovalMode = mode;
+            saveStoreData();
+            syncToGoogleSheet(true);
+            renderAdminTopupsTab();
+            showToast(mode === 'auto'
+                ? 'เปลี่ยนเป็นโหมดเติมยอดเงินอัตโนมัติแล้วค่ะ'
+                : 'เปลี่ยนเป็นโหมดการอนุมัติเครดิต (แอดมินตรวจสอบ) แล้วค่ะ');
+        }
+
         function renderAdminTopupsTab() {
+            const mode = storeData.settings.topupApprovalMode || 'manual';
+            const autoTabBtn = document.getElementById('topupTabModeAuto');
+            const manualTabBtn = document.getElementById('topupTabModeManual');
+            if (autoTabBtn && manualTabBtn) {
+                autoTabBtn.className = mode === 'auto'
+                    ? 'px-3 py-1 rounded-full font-bold bg-[#001166] text-[#FDF9F2] cursor-pointer'
+                    : 'px-3 py-1 rounded-full font-bold bg-[#F6F0E4] text-[#001166] border border-[#001166]/30 cursor-pointer';
+                manualTabBtn.className = mode === 'manual'
+                    ? 'px-3 py-1 rounded-full font-bold bg-[#001166] text-[#FDF9F2] cursor-pointer'
+                    : 'px-3 py-1 rounded-full font-bold bg-[#F6F0E4] text-[#001166] border border-[#001166]/30 cursor-pointer';
+            }
+
             const box = document.getElementById('adminTopupsList');
             if (!box) return;
             if (!storeData.topupLogs.length) {
@@ -2501,7 +2538,12 @@
                     <div class="flex items-center gap-3">
                         ${t.slipImage ? `<img src="${t.slipImage}" class="w-14 h-14 rounded-xl object-cover border border-[#001166]/30 bg-white">` : ''}
                         <div>
-                            <div class="font-bold text-[#001166]">${t.username} • ยอด ${Number(t.amount).toFixed(2)} ฿</div>
+                            <div class="font-bold text-[#001166]">
+                                ${t.username} • ยอด ${Number(t.amount).toFixed(2)} ฿
+                                <span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] ${t.method === 'auto' ? 'bg-sky-100 text-sky-800' : 'bg-amber-100 text-amber-800'}">
+                                    ${t.method === 'auto' ? 'เติมอัตโนมัติ' : 'รออนุมัติเครดิต'}
+                                </span>
+                            </div>
                             <div class="text-[11px] text-[#001166]/70">${t.createdAt || ''}</div>
                         </div>
                     </div>
@@ -2511,7 +2553,7 @@
                                 <button type="button" onclick="adminApproveTopup('${t.id}', true)" class="navy-btn px-3 py-1.5 rounded-xl font-bold cursor-pointer">อนุมัติเติมเงิน</button>
                                 <button type="button" onclick="adminApproveTopup('${t.id}', false)" class="px-3 py-1.5 rounded-xl bg-rose-100 text-rose-700 font-bold cursor-pointer">ปฏิเสธ</button>
                             </div>
-                        ` : `<span class="font-bold ${t.status === 'approved' ? 'text-emerald-700' : 'text-rose-700'}">${t.status === 'approved' ? 'อนุมัติแล้ว ✓' : 'ปฏิเสธแล้ว'}</span>`}
+                        ` : `<span class="font-bold ${t.status === 'approved' ? 'text-emerald-700' : 'text-rose-700'}">${t.status === 'approved' ? (t.method === 'auto' ? 'เติมยอดอัตโนมัติแล้ว ✓' : 'อนุมัติแล้ว ✓') : 'ปฏิเสธแล้ว'}</span>`}
                     </div>
                 </div>
             `).join('');
@@ -2574,7 +2616,9 @@
             const s = storeData.settings;
             document.getElementById('setStoreName').value = s.storeName || '';
             document.getElementById('setLogoUrl').value = s.logoUrl || '';
+            document.getElementById('setTopupApprovalMode').value = s.topupApprovalMode === 'auto' ? 'auto' : 'manual';
             document.getElementById('setAnnouncement').value = s.announcement || '';
+            document.getElementById('setBgMusicUrl').value = s.bgMusicUrl || '';
             document.getElementById('setBankAccountName').value = s.bankAccountName || '';
             document.getElementById('setBankNameAndNumber').value = s.bankNameAndNumber || '';
             document.getElementById('setTrueWalletNumber').value = s.trueWalletNumber || '';
@@ -2589,8 +2633,11 @@
             const s = storeData.settings;
             s.storeName = document.getElementById('setStoreName').value.trim() || 'Paikao2shop';
             s.logoUrl = document.getElementById('setLogoUrl').value.trim() || s.logoUrl;
+            s.topupApprovalMode = document.getElementById('setTopupApprovalMode').value || 'manual';
             s.announcement = document.getElementById('setAnnouncement').value.trim();
             s.subtitle = s.announcement;
+            const newMusicUrl = document.getElementById('setBgMusicUrl').value.trim();
+            s.bgMusicUrl = newMusicUrl || 'https://www.image2url.com/r2/default/audio/1796926733195-d0436960-9156-4b2f-866f-166f535f3fd3.mp3';
             s.bankAccountName = document.getElementById('setBankAccountName').value.trim();
             s.bankNameAndNumber = document.getElementById('setBankNameAndNumber').value.trim();
             s.trueWalletNumber = document.getElementById('setTrueWalletNumber').value.trim();
@@ -2603,6 +2650,10 @@
             saveStoreData();
             syncToGoogleSheet(true);
             applyStoreSettingsToUI();
+            const bgAudio = document.getElementById('storeBgAudio');
+            if (bgAudio && !bgAudio.paused) {
+                bgAudio.play().catch(() => {});
+            }
             showToast('บันทึกการตั้งค่าร้านเรียบร้อยแล้วค่ะ ♡');
         }
 
