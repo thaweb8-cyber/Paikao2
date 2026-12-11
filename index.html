@@ -21,13 +21,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
         body {
             font-family: 'Prompt', sans-serif;
             background-color: #FDF9F2;
             background-image: radial-gradient(#00116622 1px, transparent 1px);
             background-size: 20px 20px;
             color: #001166;
-            overflow-x: hidden;
         }
         .font-cute { font-family: 'Mali', cursive; }
         .navy-card {
@@ -73,147 +77,150 @@
         }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        @media (max-width: 360px) {
+            .mobile-xs-1col { grid-template-columns: repeat(1, minmax(0, 1fr)) !important; }
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
     <!-- แถบประกาศแคปซูลสีกรมท่าด้านบนสุดตามภาพตัวอย่าง -->
-    <div id="topAnnouncementBar" class="pt-3 px-3 sm:px-6">
-        <div class="max-w-6xl mx-auto rounded-full bg-[#001166] text-[#FDF9F2] px-5 py-3 text-center text-xs sm:text-sm font-bold shadow-sm">
+    <div id="topAnnouncementBar" class="pt-2.5 sm:pt-3 px-2.5 sm:px-6">
+        <div class="max-w-6xl mx-auto rounded-full bg-[#001166] text-[#FDF9F2] px-4 sm:px-5 py-2.5 sm:py-3 text-center text-[11px] sm:text-sm font-bold shadow-sm leading-snug">
             <span id="announcementText">เปิดให้สั่งซื้อสินค้าผ่านเว็บไซต์ได้เเล้วนะคะ ♡</span>
         </div>
     </div>
 
     <!-- Header / Navbar แบบการ์ดขอบมนตามรูปแบบเดิมทั้งหมด -->
-    <header class="sticky top-0 z-40 pt-3 px-3 sm:px-6 bg-[#FDF9F2]/80 backdrop-blur-md">
-        <div class="max-w-6xl mx-auto rounded-[28px] bg-[#FDF9F2] border border-[#001166]/35 shadow-sm px-4 sm:px-6 py-4 space-y-3">
+    <header class="sticky top-0 z-40 pt-2.5 sm:pt-3 px-2.5 sm:px-6 bg-[#FDF9F2]/85 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto rounded-[24px] sm:rounded-[28px] bg-[#FDF9F2] border border-[#001166]/35 shadow-sm px-3 sm:px-6 py-3 sm:py-4 space-y-2.5 sm:space-y-3">
             <!-- แถวที่ 1: แถบเมนูนำทางหลักในกรอบแคปซูล -->
-            <div class="flex items-center overflow-x-auto no-scrollbar">
-                <nav class="inline-flex items-center gap-1.5 sm:gap-2 p-1.5 rounded-full bg-[#F6F0E4] border border-[#001166]/30 shrink-0">
-                    <a id="navHome" href="#home" onclick="resetHomeQuickFilters(); setActiveTopNav('navHome');" class="px-4 py-2 rounded-full bg-[#001166] text-[#FDF9F2] text-xs font-bold flex items-center gap-1.5 transition">
-                        <i data-lucide="home" class="w-3.5 h-3.5"></i>
+            <div class="flex items-center justify-start sm:justify-center overflow-x-auto no-scrollbar -mx-1 px-1">
+                <nav class="inline-flex items-center gap-1 sm:gap-2 p-1 sm:p-1.5 rounded-full bg-[#F6F0E4] border border-[#001166]/30 shrink-0">
+                    <a id="navHome" href="#home" onclick="resetHomeQuickFilters(); setActiveTopNav('navHome');" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#001166] text-[#FDF9F2] text-[11px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 transition whitespace-nowrap">
+                        <i data-lucide="home" class="w-3.5 h-3.5 shrink-0"></i>
                         <span>หน้าแรก</span>
                     </a>
-                    <a id="navProducts" href="#products-section" onclick="setActiveTopNav('navProducts');" class="px-4 py-2 rounded-full text-[#001166] hover:bg-[#FDF9F2] text-xs font-bold flex items-center gap-1.5 transition">
-                        <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+                    <a id="navProducts" href="#products-section" onclick="setActiveTopNav('navProducts');" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[#001166] hover:bg-[#FDF9F2] text-[11px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 transition whitespace-nowrap">
+                        <i data-lucide="shopping-bag" class="w-3.5 h-3.5 shrink-0"></i>
                         <span>สินค้าทั้งหมด</span>
                     </a>
-                    <button type="button" id="navTracking" onclick="setActiveTopNav('navTracking'); openHistoryModal();" class="px-4 py-2 rounded-full text-[#001166] hover:bg-[#FDF9F2] text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
-                        <i data-lucide="package-search" class="w-3.5 h-3.5"></i>
+                    <button type="button" id="navTracking" onclick="setActiveTopNav('navTracking'); openHistoryModal();" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[#001166] hover:bg-[#FDF9F2] text-[11px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 transition cursor-pointer whitespace-nowrap">
+                        <i data-lucide="package-search" class="w-3.5 h-3.5 shrink-0"></i>
                         <span>เช็คเลขพัสดุสินค้า</span>
                     </button>
-                    <button type="button" id="navReviews" onclick="setActiveTopNav('navReviews'); openReviewsModal();" class="px-4 py-2 rounded-full text-[#001166] hover:bg-[#FDF9F2] text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
-                        <i data-lucide="message-square-heart" class="w-3.5 h-3.5"></i>
+                    <button type="button" id="navReviews" onclick="setActiveTopNav('navReviews'); openReviewsModal();" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[#001166] hover:bg-[#FDF9F2] text-[11px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 transition cursor-pointer whitespace-nowrap">
+                        <i data-lucide="message-square-heart" class="w-3.5 h-3.5 shrink-0"></i>
                         <span>รีวิวร้าน</span>
                     </button>
-                    <a id="navContactLine" href="https://lin.ee/pD7zVXa" target="_blank" rel="noopener" class="px-4 py-2 rounded-full text-[#001166] hover:bg-[#FDF9F2] text-xs font-bold flex items-center gap-1.5 transition">
-                        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                    <a id="navContactLine" href="https://lin.ee/pD7zVXa" target="_blank" rel="noopener" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[#001166] hover:bg-[#FDF9F2] text-[11px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 transition whitespace-nowrap">
+                        <i data-lucide="message-circle" class="w-3.5 h-3.5 shrink-0"></i>
                         <span>ติดต่อไลน์</span>
                     </a>
                 </nav>
             </div>
 
             <!-- แถวที่ 3: ปุ่มเพลง / ลำโพง / แชร์ / เข้าสู่ระบบ / สมัครสมาชิก / Admin และ ตะกร้ามุมขวา -->
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+            <div class="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 pt-0.5">
                 <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
                     <!-- ปุ่มเพลง -->
-                    <button type="button" id="musicToggleBtn" onclick="toggleBackgroundMusic()" title="เปิด/ปิดเพลงร้าน" class="navy-pill bg-[#FDF9F2] text-[#001166] px-3.5 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                    <button type="button" id="musicToggleBtn" onclick="toggleBackgroundMusic()" title="เปิด/ปิดเพลงร้าน" class="navy-pill bg-[#FDF9F2] text-[#001166] px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 cursor-pointer">
                         <i data-lucide="music" class="w-3.5 h-3.5"></i>
                         <span id="musicBtnLabel">เพลง</span>
                     </button>
 
                     <!-- ปุ่มลำโพง เปิด/ปิดเสียง -->
-                    <button type="button" id="muteToggleBtn" onclick="toggleMuteAllSounds()" title="เปิด/ปิดเสียง" class="navy-pill bg-[#FDF9F2] text-[#001166] w-9 h-9 rounded-full flex items-center justify-center cursor-pointer">
-                        <i id="volumeIcon" data-lucide="volume-2" class="w-4 h-4"></i>
+                    <button type="button" id="muteToggleBtn" onclick="toggleMuteAllSounds()" title="เปิด/ปิดเสียง" class="navy-pill bg-[#FDF9F2] text-[#001166] w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center cursor-pointer shrink-0">
+                        <i id="volumeIcon" data-lucide="volume-2" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
                     </button>
 
                     <!-- ปุ่มแชร์ร้าน -->
-                    <button type="button" onclick="shareStoreLink()" title="คัดลอกลิงก์ร้าน" class="navy-pill bg-[#FDF9F2] text-[#001166] w-9 h-9 rounded-full flex items-center justify-center cursor-pointer">
-                        <i data-lucide="share-2" class="w-4 h-4"></i>
+                    <button type="button" onclick="shareStoreLink()" title="คัดลอกลิงก์ร้าน" class="navy-pill bg-[#FDF9F2] text-[#001166] w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center cursor-pointer shrink-0">
+                        <i data-lucide="share-2" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
                     </button>
 
                     <!-- ปุ่มเข้าสู่ระบบ / สมัครสมาชิก (ยังไม่ล็อกอิน) -->
                     <div id="guestAuthButtons" class="flex items-center gap-1.5 sm:gap-2">
-                        <button type="button" onclick="openAuthModal('login')" class="navy-pill bg-[#FDF9F2] text-[#001166] px-4 py-2 rounded-full text-xs font-bold cursor-pointer">
+                        <button type="button" onclick="openAuthModal('login')" class="navy-pill bg-[#FDF9F2] text-[#001166] px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold cursor-pointer whitespace-nowrap">
                             เข้าสู่ระบบ
                         </button>
-                        <button type="button" onclick="openAuthModal('register')" class="navy-btn px-4 py-2 rounded-full text-xs font-bold cursor-pointer">
+                        <button type="button" onclick="openAuthModal('register')" class="navy-btn px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold cursor-pointer whitespace-nowrap">
                             สมัครสมาชิก
                         </button>
                     </div>
 
                     <!-- โซนสมาชิก (ล็อกอินแล้ว) -->
                     <div id="loggedInUserBar" class="hidden flex items-center gap-1.5 flex-wrap">
-                        <button type="button" onclick="openTopupModal()" class="navy-pill bg-[#F6F0E4] text-[#001166] px-3.5 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                        <button type="button" onclick="openTopupModal()" class="navy-pill bg-[#F6F0E4] text-[#001166] px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 cursor-pointer">
                             <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
                             <span id="userBalanceBadge">0.00 ฿</span>
                             <span class="bg-[#001166] text-[#FDF9F2] text-[10px] px-1.5 py-0.2 rounded-full">+เติม</span>
                         </button>
-                        <button type="button" onclick="openHistoryModal()" class="relative navy-pill bg-[#FDF9F2] text-[#001166] px-3.5 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                        <button type="button" onclick="openHistoryModal()" class="relative navy-pill bg-[#FDF9F2] text-[#001166] px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 cursor-pointer">
                             <i data-lucide="package-search" class="w-3.5 h-3.5"></i>
                             <span>ออเดอร์</span>
                             <span id="arrivalNotifDot" class="hidden w-2 h-2 rounded-full bg-rose-500"></span>
                         </button>
-                        <button type="button" onclick="logoutUser()" title="ออกจากระบบ" class="navy-pill bg-rose-50 text-rose-700 border-rose-300 px-3 py-2 rounded-full text-xs font-bold cursor-pointer">
+                        <button type="button" onclick="logoutUser()" title="ออกจากระบบ" class="navy-pill bg-rose-50 text-rose-700 border-rose-300 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold cursor-pointer">
                             ออก
                         </button>
                     </div>
 
                     <!-- ปุ่ม Admin -->
-                    <button type="button" onclick="openAdminGate()" class="navy-pill bg-[#FDF9F2] text-[#001166] px-4 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                    <button type="button" onclick="openAdminGate()" class="navy-pill bg-[#FDF9F2] text-[#001166] px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 cursor-pointer">
                         <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
                         <span>Admin</span>
                     </button>
                 </div>
 
                 <!-- ปุ่มตะกร้าสินค้าด้านขวา -->
-                <button type="button" onclick="openCartModal()" class="navy-pill bg-[#FDF9F2] text-[#001166] px-4 py-2 rounded-full text-xs font-bold flex items-center gap-2 cursor-pointer ml-auto">
-                    <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                <button type="button" onclick="openCartModal()" class="navy-pill bg-[#FDF9F2] text-[#001166] px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold flex items-center gap-1.5 sm:gap-2 cursor-pointer ml-auto">
+                    <i data-lucide="shopping-cart" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
                     <span>ตะกร้า</span>
-                    <span id="cartBadge" class="w-5 h-5 rounded-full bg-[#001166] text-[#FDF9F2] text-[11px] font-bold flex items-center justify-center">0</span>
+                    <span id="cartBadge" class="w-5 h-5 rounded-full bg-[#001166] text-[#FDF9F2] text-[10px] sm:text-[11px] font-bold flex items-center justify-center">0</span>
                 </button>
             </div>
         </div>
     </header>
 
     <!-- Main Content -->
-    <main id="home" class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-6 space-y-6">
+    <main id="home" class="flex-1 max-w-6xl w-full mx-auto px-2.5 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6">
 
         <!-- Hero Card แนะนำร้าน (จัดกึ่งกลางตามภาพตัวอย่างทั้งหมด) -->
-        <section class="navy-card rounded-[32px] p-6 sm:p-10 bg-gradient-to-b from-[#FDF9F2] to-[#F6F0E4] relative overflow-hidden">
-            <div class="flex flex-col items-center text-center max-w-xl mx-auto space-y-4">
+        <section class="navy-card rounded-[26px] sm:rounded-[32px] p-5 sm:p-10 bg-gradient-to-b from-[#FDF9F2] to-[#F6F0E4] relative overflow-hidden">
+            <div class="flex flex-col items-center text-center max-w-xl mx-auto space-y-3.5 sm:space-y-4">
                 <!-- ป้ายสถานะด้านบนสุด -->
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#001166] text-[#FDF9F2] text-xs font-bold shadow-xs">
-                    <span class="w-2.5 h-2.5 rounded-full bg-white/80 inline-block"></span>
+                <div class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#001166] text-[#FDF9F2] text-[11px] sm:text-xs font-bold shadow-xs">
+                    <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-white/80 inline-block"></span>
                     <span>พร้อมให้บริการอัตโนมัติ 24 ชั่วโมง</span>
                 </div>
 
                 <!-- คำโปรยร้าน -->
-                <p id="heroSubtitle" class="text-sm sm:text-base text-[#001166]/90 font-medium pt-1">
+                <p id="heroSubtitle" class="text-xs sm:text-base text-[#001166]/90 font-medium pt-0.5 px-2">
                     เปิดให้สั่งซื้อสินค้าผ่านเว็บไซต์ได้เเล้วนะคะ ♡
                 </p>
 
                 <!-- แถวปุ่มตรงกลาง: เข้าสู่ระบบ / เติมเงินเข้าระบบ -->
-                <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-1">
-                    <button type="button" onclick="openAuthModal('login')" class="navy-btn px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer">
-                        <i data-lucide="log-in" class="w-4 h-4"></i>
+                <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-2 sm:gap-3 w-full sm:w-auto pt-0.5">
+                    <button type="button" onclick="openAuthModal('login')" class="navy-btn px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer">
+                        <i data-lucide="log-in" class="w-4 h-4 shrink-0"></i>
                         <span>เข้าสู่ระบบ</span>
                     </button>
-                    <button type="button" onclick="openTopupModal()" class="navy-pill bg-[#FDF9F2] text-[#001166] px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer shadow-[0_3px_0_#00116633]">
-                        <i data-lucide="qr-code" class="w-4 h-4"></i>
+                    <button type="button" onclick="openTopupModal()" class="navy-pill bg-[#FDF9F2] text-[#001166] px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer shadow-[0_3px_0_#00116633]">
+                        <i data-lucide="qr-code" class="w-4 h-4 shrink-0"></i>
                         <span>เติมเงินเข้าระบบ</span>
                     </button>
                 </div>
 
                 <!-- รูปโลโก้ร้านกรอบสี่เหลี่ยมมุมมนตรงกลาง + กรอบแคปซูลชื่อร้านด้านล่าง -->
-                <div class="pt-3 flex flex-col items-center gap-3.5">
-                    <div class="w-48 h-48 sm:w-56 sm:h-56 rounded-[36px] border-[3px] border-[#001166] overflow-hidden bg-white shadow-lg">
+                <div class="pt-2 sm:pt-3 flex flex-col items-center gap-3 sm:gap-3.5">
+                    <div class="w-40 h-40 sm:w-56 sm:h-56 rounded-[30px] sm:rounded-[36px] border-[3px] border-[#001166] overflow-hidden bg-white shadow-lg">
                         <img id="heroLogoImg" src="https://i.ibb.co/hJ1yYz0s/line-oa-chat-261210-203303.jpg" onerror="this.src='https://placehold.co/240x240/FDF9F2/001166?text=Paikao2shop'" alt="Store Logo" class="w-full h-full object-cover">
                     </div>
 
                     <!-- กรอบแคปซูลชื่อร้านใต้โลโก้ -->
-                    <div class="px-8 py-2.5 rounded-full bg-[#001166] text-[#FDF9F2] border-2 border-[#001166] shadow-[0_4px_0_#00116633]">
-                        <h1 id="heroStoreName" class="font-cute font-bold text-xl sm:text-2xl tracking-wide">Paikao2shop</h1>
+                    <div class="px-7 sm:px-8 py-2 sm:py-2.5 rounded-full bg-[#001166] text-[#FDF9F2] border-2 border-[#001166] shadow-[0_4px_0_#00116633]">
+                        <h1 id="heroStoreName" class="font-cute font-bold text-lg sm:text-2xl tracking-wide">Paikao2shop</h1>
                     </div>
                 </div>
             </div>
@@ -222,11 +229,11 @@
         <!-- โซนแสดงสินค้า + หมวดหมู่ + เมนูที่ 1 เลือกศิลปิน + เมนูที่ 2 เลือกชนิดสินค้า -->
         <section id="products-section" class="space-y-4">
             <!-- กล่องตัวกรองสินค้าตามภาพตัวอย่าง -->
-            <div class="navy-card rounded-3xl p-4 sm:p-6 bg-[#FDF9F2] space-y-4">
+            <div class="navy-card rounded-[24px] sm:rounded-3xl p-3.5 sm:p-6 bg-[#FDF9F2] space-y-3.5 sm:space-y-4">
                 <!-- แถวบน: หมวดหมู่หลัก + ป้ายแสดงจำนวนสินค้าที่พบ -->
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                    <div id="categoryTabsContainer" class="flex flex-wrap items-center gap-2"></div>
-                    <div class="px-4 py-1.5 rounded-full bg-[#F6F0E4] border border-[#001166]/25 text-xs font-bold text-[#001166]">
+                <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+                    <div id="categoryTabsContainer" class="flex flex-wrap items-center gap-1.5 sm:gap-2"></div>
+                    <div class="px-3.5 sm:px-4 py-1.5 rounded-full bg-[#F6F0E4] border border-[#001166]/25 text-[11px] sm:text-xs font-bold text-[#001166]">
                         พบสินค้าทั้งหมด <span id="filteredProductCount" class="text-[#001166] font-extrabold">0</span> รายการ
                     </div>
                 </div>
@@ -234,27 +241,27 @@
                 <hr class="border-[#001166]/15">
 
                 <!-- เมนูที่ 1: เลือกศิลปิน (ARTIST) -->
-                <div class="space-y-2.5">
-                    <div class="flex items-center gap-2 text-xs">
-                        <span class="px-3 py-1 rounded-full bg-[#001166] text-[#FDF9F2] font-bold">เมนูที่ 1</span>
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2 text-[11px] sm:text-xs">
+                        <span class="px-2.5 sm:px-3 py-1 rounded-full bg-[#001166] text-[#FDF9F2] font-bold shrink-0">เมนูที่ 1</span>
                         <span class="font-bold text-[#001166]">เลือกศิลปิน (ARTIST)</span>
                     </div>
-                    <div id="artistFilterContainer" class="flex flex-wrap items-center gap-2"></div>
+                    <div id="artistFilterContainer" class="flex items-center sm:flex-wrap gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
                 </div>
 
                 <hr class="border-dashed border-[#001166]/20">
 
                 <!-- เมนูที่ 2: เลือกชนิดสินค้า (อัลบั้ม / การ์ด / โฟโต้การ์ดแฟนเมค / ของสะสมแฟนคลับ) -->
-                <div class="space-y-2.5">
-                    <div class="flex items-center gap-2 text-xs">
-                        <span class="px-3 py-1 rounded-full bg-[#F6F0E4] border border-[#001166] text-[#001166] font-bold">เมนูที่ 2</span>
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2 text-[11px] sm:text-xs">
+                        <span class="px-2.5 sm:px-3 py-1 rounded-full bg-[#F6F0E4] border border-[#001166] text-[#001166] font-bold shrink-0">เมนูที่ 2</span>
                         <span class="font-bold text-[#001166]">เลือกชนิดสินค้า (อัลบั้ม / การ์ด / ของสะสมแฟนคลับ)</span>
                     </div>
-                    <div id="productTypeFilterContainer" class="flex flex-wrap items-center gap-2"></div>
+                    <div id="productTypeFilterContainer" class="flex items-center sm:flex-wrap gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
                 </div>
 
                 <!-- ช่องค้นหาชื่อสินค้า -->
-                <div class="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                <div class="pt-0.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                     <div class="relative flex-1">
                         <i data-lucide="search" class="w-4 h-4 text-[#001166]/60 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
                         <input type="text" id="productSearchInput" oninput="renderProducts()" placeholder="ค้นหาชื่อสินค้า ศิลปิน หรือรายละเอียด..." class="w-full pl-10 pr-4 py-2.5 rounded-full bg-[#F6F0E4] border border-[#001166]/35 text-xs focus:outline-none focus:border-[#001166]">
@@ -265,30 +272,30 @@
                 </div>
             </div>
 
-            <!-- Grid รายการสินค้า -->
-            <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+            <!-- Grid รายการสินค้า (2 คอลัมน์พอดีจอมือถือ และ 1 คอลัมน์บนจอเล็กมาก <360px) -->
+            <div id="productsGrid" class="grid grid-cols-2 mobile-xs-1col md:grid-cols-3 gap-2.5 sm:gap-5"></div>
         </section>
 
         <!-- การ์ดช่องทางการติดต่อสอบถาม / แจ้งปัญหา ด้านล่างสุดตามภาพตัวอย่าง -->
-        <section class="pt-2 pb-6">
-            <div class="rounded-[32px] bg-[#FDF9F2] border border-[#001166]/35 shadow-xs p-5 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div class="flex items-center gap-4 text-left w-full sm:w-auto">
-                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#001166] text-[#FDF9F2] flex items-center justify-center shrink-0 shadow-xs">
-                        <i data-lucide="headphones" class="w-6 h-6"></i>
+        <section class="pt-1 sm:pt-2 pb-6">
+            <div class="rounded-[24px] sm:rounded-[32px] bg-[#FDF9F2] border border-[#001166]/35 shadow-xs p-4 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-3.5 sm:gap-4">
+                <div class="flex items-center gap-3 sm:gap-4 text-left w-full sm:w-auto">
+                    <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-[#001166] text-[#FDF9F2] flex items-center justify-center shrink-0 shadow-xs">
+                        <i data-lucide="headphones" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                     </div>
-                    <div class="space-y-1">
-                        <h3 class="font-cute font-bold text-base sm:text-xl text-[#001166] leading-snug">ช่องทางการติดต่อสอบถาม / แจ้งปัญหา</h3>
-                        <div class="text-xs sm:text-sm font-medium text-[#001166]/85">
+                    <div class="space-y-0.5 sm:space-y-1 min-w-0">
+                        <h3 class="font-cute font-bold text-sm sm:text-xl text-[#001166] leading-snug">ช่องทางการติดต่อสอบถาม / แจ้งปัญหา</h3>
+                        <div class="text-[11px] sm:text-sm font-medium text-[#001166]/85 break-words">
                             X : <b id="footerTwitterId">@paikaonakub</b> • Line : <b id="footerShopLine">@391wgvdp</b>
                         </div>
                     </div>
                 </div>
 
-                <div class="flex flex-col gap-2.5 w-full sm:w-auto shrink-0">
-                    <button type="button" onclick="copyTwitterHandle()" class="navy-pill bg-[#F6F0E4] text-[#001166] px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold text-center cursor-pointer shadow-[0_3px_0_#00116633]">
+                <div class="flex flex-col gap-2 sm:gap-2.5 w-full sm:w-auto shrink-0">
+                    <button type="button" onclick="copyTwitterHandle()" class="navy-pill bg-[#F6F0E4] text-[#001166] px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold text-center cursor-pointer shadow-[0_3px_0_#00116633]">
                         คัดลอก X : <span id="copyTwitterBtnLabel">@paikaonakub</span>
                     </button>
-                    <a id="footerContactLink" href="https://lin.ee/pD7zVXa" target="_blank" rel="noopener" class="navy-btn px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
+                    <a id="footerContactLink" href="https://lin.ee/pD7zVXa" target="_blank" rel="noopener" class="navy-btn px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
                         <i data-lucide="message-circle" class="w-4 h-4"></i>
                         <span>แอดไลน์ <span id="addLineBtnLabel">@391wgvdp</span></span>
                     </a>
@@ -360,9 +367,9 @@
                 <p id="buyModalProductDesc" class="text-xs text-[#001166]/85 whitespace-pre-line"></p>
             </div>
 
-            <!-- ตัวเลือกสินค้า (ถ้ามี) -->
+            <!-- ตัวเลือกลูกแบบแคปซูล (ถ้ามี) -->
             <div id="buyOptionSection" class="hidden bg-[#F6F0E4] border border-[#001166]/35 rounded-2xl p-3.5 space-y-2 text-xs">
-                <div class="font-bold text-[#001166]">เลือกแบบ / เมมเบอร์ / เวอร์ชั่น:</div>
+                <div class="font-bold text-[#001166]">เลือกตัวเลือกสินค้า (เมมเบอร์ / เวอร์ชั่น):</div>
                 <div id="buyOptionsList" class="flex flex-wrap gap-2"></div>
             </div>
 
@@ -656,7 +663,7 @@
                             <div id="adminProductTypesList" class="flex flex-wrap gap-1.5"></div>
                         </div>
 
-                        <!-- เพิ่มสินค้าใหม่ -->
+                        <!-- เพิ่มสินค้าใหม่ (รองรับตัวเลือกลูกแบบแคปซูลมากกว่า 1 ตัวเลือก) -->
                         <div class="lg:col-span-2 bg-[#F6F0E4] border border-[#001166]/30 rounded-2xl p-4 space-y-3 text-xs">
                             <div class="font-bold text-sm text-[#001166]">เพิ่มสินค้าใหม่เข้าร้าน</div>
                             <form onsubmit="adminAddProduct(event)" class="space-y-2.5">
@@ -667,7 +674,7 @@
                                 </div>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                     <input type="text" id="prodTypeInput" placeholder="ชนิดสินค้า เช่น การ์ด" class="px-3 py-2 rounded-xl bg-[#FDF9F2] border border-[#001166]/40">
-                                    <input type="number" id="prodStockInput" min="0" value="1" required placeholder="สต็อก (ชิ้น)" class="px-3 py-2 rounded-xl bg-[#FDF9F2] border border-[#001166]/40">
+                                    <input type="number" id="prodStockInput" min="0" value="1" required placeholder="สต็อกหลัก (ชิ้น)" class="px-3 py-2 rounded-xl bg-[#FDF9F2] border border-[#001166]/40">
                                 </div>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                     <input type="number" id="prodPriceInput" min="0" step="0.01" required placeholder="ราคาเต็ม (บาท)" class="px-3 py-2 rounded-xl bg-[#FDF9F2] border border-[#001166]/40">
@@ -675,6 +682,18 @@
                                 </div>
                                 <input type="url" id="prodImageInput" placeholder="ลิงก์รูปภาพสินค้า (URL)" class="w-full px-3.5 py-2 rounded-xl bg-[#FDF9F2] border border-[#001166]/40">
                                 <textarea id="prodDescInput" rows="2" placeholder="รายละเอียดสินค้า..." class="w-full px-3.5 py-2 rounded-xl bg-[#FDF9F2] border border-[#001166]/40"></textarea>
+
+                                <!-- โซนเพิ่มตัวเลือกลูกแบบแคปซูลได้มากกว่า 1 ตัวเลือก -->
+                                <div class="bg-[#FDF9F2] border border-[#001166]/35 rounded-2xl p-3 space-y-2">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="font-bold text-[#001166]">ตัวเลือกสินค้าย่อย / ตัวเลือกลูกแบบแคปซูล (เพิ่มได้หลายตัวเลือก)</span>
+                                        <button type="button" onclick="adminAddDraftOptionRow()" class="px-3 py-1 rounded-full bg-[#001166] text-[#FDF9F2] text-[11px] font-bold cursor-pointer">
+                                            + เพิ่มตัวเลือก
+                                        </button>
+                                    </div>
+                                    <div id="adminDraftOptionsList" class="space-y-1.5"></div>
+                                </div>
+
                                 <button type="submit" class="w-full navy-btn py-2.5 rounded-xl font-bold cursor-pointer">+ บันทึกเพิ่มสินค้า</button>
                             </form>
                         </div>
@@ -682,7 +701,7 @@
 
                     <!-- รายการสินค้าทั้งหมดในร้าน -->
                     <div class="space-y-2">
-                        <div class="font-bold text-sm text-[#001166]">รายการสินค้าทั้งหมดในร้าน</div>
+                        <div class="font-bold text-sm text-[#001166]">รายการสินค้าทั้งหมดในร้าน (จัดการตัวเลือกย่อยได้)</div>
                         <div id="adminProductsList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
                     </div>
                 </div>
@@ -746,6 +765,20 @@
                         <div>
                             <label class="block font-bold mb-1">ลิงก์เพลงพื้นหลังขณะเล่นเว็บไซต์ (MP3 URL)</label>
                             <input type="url" id="setBgMusicUrl" placeholder="https://example.com/song.mp3" class="w-full px-3 py-2 rounded-xl bg-[#FDF9F2] border border-[#001166]/40">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block font-bold mb-1">ชื่อบัญชีรับโอน</label>
+                                <input type="text" id="setBankAccountName" class="w-full px-3 py-2 rounded-xl bg-[#FDF9F2] border border-[#001166]/40">
+                            </div>
+                            <div>
+                                <label class="block font-bold mb-1">ธนาคารและเลขบัญชี</label>
+                                <input type="text" id="setBankNameAndNumber" class="w-full px-3 py-2 rounded-xl bg-[#FDF9F2] border border-[#001166]/40">
+                            </div>
+                            <div>
+                                <label class="block font-bold mb-1">เบอร์ TrueMoney Wallet</label>
+                                <input type="text" id="setTrueWalletNumber" class="w-full px-3 py-2 rounded-xl bg-[#FDF9F2] border border-[#001166]/40">
+                            </div>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div>
@@ -870,6 +903,8 @@
         let activeBuyProductId = null;
         let activeSelectedOptionIndex = 0;
         let activeBuyPaymentMode = 'full';
+        let cardSelectedOptionMap = {};
+        let adminDraftOptions = [];
 
         // =========================================================================
         // โหลด & บันทึกข้อมูล LocalStorage + Google Sheets
@@ -1055,9 +1090,9 @@
                 const el = document.getElementById(id);
                 if (!el) return;
                 if (id === activeId) {
-                    el.className = 'px-4 py-2 rounded-full bg-[#001166] text-[#FDF9F2] text-xs font-bold flex items-center gap-1.5 transition cursor-pointer';
+                    el.className = 'px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#001166] text-[#FDF9F2] text-[11px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 transition cursor-pointer whitespace-nowrap';
                 } else {
-                    el.className = 'px-4 py-2 rounded-full text-[#001166] hover:bg-[#FDF9F2] text-xs font-bold flex items-center gap-1.5 transition cursor-pointer';
+                    el.className = 'px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[#001166] hover:bg-[#FDF9F2] text-[11px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 transition cursor-pointer whitespace-nowrap';
                 }
             });
         }
@@ -1378,13 +1413,13 @@
             const catBox = document.getElementById('categoryTabsContainer');
             if (catBox) {
                 const allBtnClass = activeCategoryId === 'ALL'
-                    ? 'navy-btn px-4 py-2 rounded-full text-xs font-bold cursor-pointer'
-                    : 'navy-pill bg-[#FDF9F2] text-[#001166] px-4 py-2 rounded-full text-xs font-bold cursor-pointer';
+                    ? 'navy-btn px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold cursor-pointer whitespace-nowrap'
+                    : 'navy-pill bg-[#FDF9F2] text-[#001166] px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold cursor-pointer whitespace-nowrap';
                 let html = `<button type="button" onclick="selectCategoryFilter('ALL')" class="${allBtnClass}">ทั้งหมด</button>`;
                 storeData.categories.forEach(cat => {
                     const cls = activeCategoryId === cat.id
-                        ? 'navy-btn px-4 py-2 rounded-full text-xs font-bold cursor-pointer'
-                        : 'navy-pill bg-[#FDF9F2] text-[#001166] px-4 py-2 rounded-full text-xs font-bold cursor-pointer';
+                        ? 'navy-btn px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold cursor-pointer whitespace-nowrap'
+                        : 'navy-pill bg-[#FDF9F2] text-[#001166] px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold cursor-pointer whitespace-nowrap';
                     html += `<button type="button" onclick="selectCategoryFilter('${cat.id}')" class="${cls}">${cat.name}</button>`;
                 });
                 catBox.innerHTML = html;
@@ -1394,13 +1429,13 @@
             const artBox = document.getElementById('artistFilterContainer');
             if (artBox) {
                 const allArtCls = activeArtistFilter === 'ALL'
-                    ? 'navy-btn px-4 py-2 rounded-full text-xs font-bold cursor-pointer'
-                    : 'navy-pill bg-[#FDF9F2] text-[#001166] px-4 py-2 rounded-full text-xs font-bold cursor-pointer';
+                    ? 'navy-btn px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold cursor-pointer whitespace-nowrap shrink-0'
+                    : 'navy-pill bg-[#FDF9F2] text-[#001166] px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold cursor-pointer whitespace-nowrap shrink-0';
                 let html = `<button type="button" onclick="selectArtistFilter('ALL')" class="${allArtCls}">ทั้งหมด (All Artists)</button>`;
                 getAllAvailableArtists().forEach(art => {
                     const cls = activeArtistFilter === art
-                        ? 'navy-btn px-4 py-2 rounded-full text-xs font-bold cursor-pointer'
-                        : 'navy-pill bg-[#FDF9F2] text-[#001166] px-4 py-2 rounded-full text-xs font-bold cursor-pointer';
+                        ? 'navy-btn px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold cursor-pointer whitespace-nowrap shrink-0'
+                        : 'navy-pill bg-[#FDF9F2] text-[#001166] px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold cursor-pointer whitespace-nowrap shrink-0';
                     html += `<button type="button" onclick="selectArtistFilter('${art.replace(/'/g, "\\'")}')" class="${cls}">${art}</button>`;
                 });
                 artBox.innerHTML = html;
@@ -1410,13 +1445,13 @@
             const typeBox = document.getElementById('productTypeFilterContainer');
             if (typeBox) {
                 const allTypeCls = activeProductTypeFilter === 'ALL'
-                    ? 'navy-btn px-4 py-2 rounded-full text-xs font-bold cursor-pointer'
-                    : 'navy-pill bg-[#FDF9F2] text-[#001166] px-4 py-2 rounded-full text-xs font-bold cursor-pointer';
+                    ? 'navy-btn px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold cursor-pointer whitespace-nowrap shrink-0'
+                    : 'navy-pill bg-[#FDF9F2] text-[#001166] px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold cursor-pointer whitespace-nowrap shrink-0';
                 let html = `<button type="button" onclick="selectProductTypeFilter('ALL')" class="${allTypeCls}">ทั้งหมด</button>`;
                 getAllAvailableProductTypes().forEach(pt => {
                     const cls = activeProductTypeFilter === pt
-                        ? 'navy-btn px-4 py-2 rounded-full text-xs font-bold cursor-pointer'
-                        : 'navy-pill bg-[#FDF9F2] text-[#001166] px-4 py-2 rounded-full text-xs font-bold cursor-pointer';
+                        ? 'navy-btn px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold cursor-pointer whitespace-nowrap shrink-0'
+                        : 'navy-pill bg-[#FDF9F2] text-[#001166] px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold cursor-pointer whitespace-nowrap shrink-0';
                     html += `<button type="button" onclick="selectProductTypeFilter('${pt.replace(/'/g, "\\'")}')" class="${cls}">${pt}</button>`;
                 });
                 typeBox.innerHTML = html;
@@ -1424,13 +1459,18 @@
         }
 
         // =========================================================================
-        // แสดงการ์ดสินค้า
+        // แสดงการ์ดสินค้า (รองรับตัวเลือกลูกแบบแคปซูลบนการ์ดสินค้า)
         // =========================================================================
         function getProductTotalStock(prod) {
             if (Array.isArray(prod.options) && prod.options.length > 0) {
                 return prod.options.reduce((sum, o) => sum + Number(o.stock || 0), 0);
             }
             return Number(prod.stock || 0);
+        }
+
+        function selectCardOption(productId, optIndex) {
+            cardSelectedOptionMap[productId] = optIndex;
+            renderProducts();
         }
 
         function renderProducts() {
@@ -1445,7 +1485,8 @@
                 if (activeArtistFilter !== 'ALL' && (p.artist || '').trim() !== activeArtistFilter) return false;
                 if (activeProductTypeFilter !== 'ALL' && (p.productType || '').trim() !== activeProductTypeFilter) return false;
                 if (query) {
-                    const hay = `${p.name} ${p.artist || ''} ${p.productType || ''} ${p.description || ''}`.toLowerCase();
+                    const optNames = Array.isArray(p.options) ? p.options.map(o => o.name).join(' ') : '';
+                    const hay = `${p.name} ${p.artist || ''} ${p.productType || ''} ${p.description || ''} ${optNames}`.toLowerCase();
                     if (!hay.includes(query)) return false;
                 }
                 return true;
@@ -1467,53 +1508,92 @@
                 const catObj = storeData.categories.find(c => c.id === p.categoryId);
                 const totalStock = getProductTotalStock(p);
                 const isSoldOut = totalStock <= 0;
-                const hasDeposit = Number(p.depositPrice || 0) > 0;
+                const hasOptions = Array.isArray(p.options) && p.options.length > 0;
+
+                let selOptIdx = cardSelectedOptionMap[p.id] ?? 0;
+                if (hasOptions) {
+                    if (selOptIdx >= p.options.length) selOptIdx = 0;
+                    if (Number(p.options[selOptIdx]?.stock || 0) <= 0) {
+                        const firstAvail = p.options.findIndex(o => Number(o.stock || 0) > 0);
+                        if (firstAvail >= 0) selOptIdx = firstAvail;
+                    }
+                    cardSelectedOptionMap[p.id] = selOptIdx;
+                }
+
+                const activeOpt = hasOptions ? p.options[selOptIdx] : null;
+                const displayPrice = activeOpt ? Number(activeOpt.price ?? p.price ?? 0) : Number(p.price || 0);
+                const displayDeposit = activeOpt ? Number(activeOpt.depositPrice ?? p.depositPrice ?? 0) : Number(p.depositPrice || 0);
+                const displayStock = activeOpt ? Number(activeOpt.stock || 0) : totalStock;
+                const hasDeposit = displayDeposit > 0 && displayDeposit < displayPrice;
+
+                const capsuleOptionsHtml = hasOptions ? `
+                    <div class="pt-0.5 sm:pt-1 space-y-1">
+                        <div class="text-[9px] sm:text-[10px] font-bold text-[#001166]/70">ตัวเลือกสินค้า (${p.options.length} แบบ):</div>
+                        <div class="flex flex-wrap gap-1 sm:gap-1.5">
+                            ${p.options.map((opt, idx) => {
+                                const isSelected = idx === selOptIdx;
+                                const optOos = Number(opt.stock || 0) <= 0;
+                                const pillCls = isSelected
+                                    ? 'bg-[#001166] text-[#FDF9F2] border-[#001166] shadow-xs'
+                                    : 'bg-[#F6F0E4] text-[#001166] border-[#001166]/40 hover:border-[#001166]';
+                                return `
+                                    <button type="button" onclick="selectCardOption('${p.id}', ${idx})" class="px-2 sm:px-3 py-0.5 sm:py-1 rounded-full border text-[10px] sm:text-[11px] font-bold transition cursor-pointer ${pillCls} ${optOos ? 'opacity-50 line-through' : ''}">
+                                        ${opt.name} <span class="opacity-80">(${opt.stock})</span>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                ` : '';
 
                 return `
-                    <div class="navy-card rounded-3xl overflow-hidden flex flex-col justify-between bg-[#FDF9F2] group">
+                    <div class="navy-card rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col justify-between bg-[#FDF9F2] group">
                         <div>
                             <div class="relative aspect-square bg-white overflow-hidden border-b border-[#001166]/20">
                                 <img src="${p.image || 'https://placehold.co/400x400/F6F0E4/001166?text=Paikao2shop'}" onerror="this.src='https://placehold.co/400x400/F6F0E4/001166?text=Paikao2shop'" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                                <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1">
-                                    ${catObj ? `<span class="px-2.5 py-1 rounded-full bg-[#001166] text-[#FDF9F2] text-[10px] font-bold">${catObj.name}</span>` : ''}
-                                    ${p.artist ? `<span class="px-2.5 py-1 rounded-full bg-[#FDF9F2]/95 text-[#001166] border border-[#001166] text-[10px] font-bold">${p.artist}</span>` : ''}
+                                <div class="absolute top-2 left-2 flex flex-wrap gap-1 max-w-[90%]">
+                                    ${catObj ? `<span class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-[#001166] text-[#FDF9F2] text-[9px] sm:text-[10px] font-bold">${catObj.name}</span>` : ''}
+                                    ${p.artist ? `<span class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-[#FDF9F2]/95 text-[#001166] border border-[#001166] text-[9px] sm:text-[10px] font-bold">${p.artist}</span>` : ''}
                                 </div>
                                 ${isSoldOut ? `
-                                    <div class="absolute inset-0 bg-black/50 flex items-center justify-center">
-                                        <span class="px-4 py-1.5 rounded-full bg-rose-600 text-white font-bold text-xs">สินค้าหมด (SOLD OUT)</span>
+                                    <div class="absolute inset-0 bg-black/50 flex items-center justify-center p-2 text-center">
+                                        <span class="px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-rose-600 text-white font-bold text-[10px] sm:text-xs">สินค้าหมด (SOLD OUT)</span>
                                     </div>
                                 ` : ''}
                             </div>
 
-                            <div class="p-4 space-y-2">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#F6F0E4] border border-[#001166]/30 text-[#001166]">
+                            <div class="p-2.5 sm:p-4 space-y-1.5 sm:space-y-2">
+                                <div class="flex flex-wrap items-center justify-between gap-1">
+                                    <span class="text-[9px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#F6F0E4] border border-[#001166]/30 text-[#001166]">
                                         ${p.productType || 'สินค้าทั่วไป'}
                                     </span>
-                                    <span class="text-[11px] font-bold text-[#001166]/75">คงเหลือ ${totalStock} ชิ้น</span>
+                                    <span class="text-[9px] sm:text-[11px] font-bold text-[#001166]/75">
+                                        ${hasOptions ? `เหลือ ${displayStock} ชิ้น` : `คงเหลือ ${totalStock}`}
+                                    </span>
                                 </div>
-                                <h3 class="font-cute font-bold text-base sm:text-lg text-[#001166] line-clamp-1">${p.name}</h3>
-                                <p class="text-xs text-[#001166]/80 line-clamp-2 min-h-[2rem]">${p.description || 'สินค้าพร้อมให้สั่งซื้อผ่านเว็บไซต์ ♡'}</p>
+                                <h3 class="font-cute font-bold text-sm sm:text-lg text-[#001166] line-clamp-1">${p.name}</h3>
+                                <p class="text-[11px] sm:text-xs text-[#001166]/80 line-clamp-2 min-h-[1.75rem] sm:min-h-[2rem]">${p.description || 'สินค้าพร้อมให้สั่งซื้อผ่านเว็บไซต์ ♡'}</p>
+                                ${capsuleOptionsHtml}
                             </div>
                         </div>
 
-                        <div class="px-4 pb-4 pt-2 border-t border-dashed border-[#001166]/20 space-y-2.5">
-                            <div class="flex items-end justify-between">
+                        <div class="px-2.5 sm:px-4 pb-3 sm:pb-4 pt-2 border-t border-dashed border-[#001166]/20 space-y-2">
+                            <div class="flex flex-wrap items-end justify-between gap-1">
                                 <div>
-                                    <div class="text-[10px] text-[#001166]/70">ราคาเต็ม</div>
-                                    <div class="font-extrabold text-base text-[#001166]">${Number(p.price || 0).toFixed(2)} ฿</div>
+                                    <div class="text-[9px] sm:text-[10px] text-[#001166]/70">ราคาเต็ม${activeOpt ? ` (${activeOpt.name})` : ''}</div>
+                                    <div class="font-extrabold text-sm sm:text-base text-[#001166]">${displayPrice.toFixed(0)} ฿</div>
                                 </div>
                                 ${hasDeposit ? `
                                     <div class="text-right">
-                                        <div class="text-[10px] text-rose-700 font-bold">มัดจำเริ่มต้น</div>
-                                        <div class="font-extrabold text-sm text-rose-700">${Number(p.depositPrice).toFixed(2)} ฿</div>
+                                        <div class="text-[9px] sm:text-[10px] text-rose-700 font-bold">มัดจำ</div>
+                                        <div class="font-extrabold text-xs sm:text-sm text-rose-700">${displayDeposit.toFixed(0)} ฿</div>
                                     </div>
                                 ` : ''}
                             </div>
 
-                            <button type="button" ${isSoldOut ? 'disabled' : ''} onclick="openBuyModal('${p.id}')" class="w-full ${isSoldOut ? 'bg-gray-300 text-gray-600 cursor-not-allowed' : 'navy-btn cursor-pointer'} py-2.5 rounded-2xl font-bold text-xs flex items-center justify-center gap-1.5">
-                                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-                                <span>${isSoldOut ? 'สินค้าหมดชั่วคราว' : 'เลือกซื้อ / สั่งซื้อสินค้า'}</span>
+                            <button type="button" ${isSoldOut ? 'disabled' : ''} onclick="openBuyModal('${p.id}', ${selOptIdx})" class="w-full ${isSoldOut ? 'bg-gray-300 text-gray-600 cursor-not-allowed' : 'navy-btn cursor-pointer'} py-2 sm:py-2.5 rounded-xl sm:rounded-2xl font-bold text-[11px] sm:text-xs flex items-center justify-center gap-1 sm:gap-1.5">
+                                <i data-lucide="shopping-bag" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
+                                <span class="truncate">${isSoldOut ? 'สินค้าหมด' : 'สั่งซื้อสินค้า'}</span>
                             </button>
                         </div>
                     </div>
@@ -1547,16 +1627,18 @@
             return Number(prod.stock || 0);
         }
 
-        function openBuyModal(productId) {
+        function openBuyModal(productId, preselectedOptIdx = null) {
             const prod = storeData.products.find(p => p.id === productId);
             if (!prod) return;
             activeBuyProductId = productId;
-            activeSelectedOptionIndex = 0;
+            activeSelectedOptionIndex = preselectedOptIdx !== null ? preselectedOptIdx : (cardSelectedOptionMap[productId] || 0);
             activeBuyPaymentMode = 'full';
 
             if (Array.isArray(prod.options) && prod.options.length > 0) {
-                const firstAvail = prod.options.findIndex(o => Number(o.stock || 0) > 0);
-                if (firstAvail >= 0) activeSelectedOptionIndex = firstAvail;
+                if (!prod.options[activeSelectedOptionIndex] || Number(prod.options[activeSelectedOptionIndex].stock || 0) <= 0) {
+                    const firstAvail = prod.options.findIndex(o => Number(o.stock || 0) > 0);
+                    if (firstAvail >= 0) activeSelectedOptionIndex = firstAvail;
+                }
             }
 
             document.getElementById('buyModalProductImg').src = prod.image || 'https://placehold.co/200x200/F6F0E4/001166?text=P2S';
@@ -1639,9 +1721,9 @@
                     const active = idx === activeSelectedOptionIndex;
                     const oos = Number(o.stock || 0) <= 0;
                     const cls = active
-                        ? 'bg-[#001166] text-[#FDF9F2] border-[#001166]'
-                        : 'bg-[#FDF9F2] text-[#001166] border-[#001166]/40';
-                    return `<button type="button" ${oos ? 'disabled' : ''} onclick="selectBuyOption(${idx})" class="px-3 py-1.5 rounded-xl border font-bold text-xs ${cls} ${oos ? 'opacity-40 line-through cursor-not-allowed' : 'cursor-pointer'}">${o.name} (${o.stock})</button>`;
+                        ? 'bg-[#001166] text-[#FDF9F2] border-[#001166] shadow-xs'
+                        : 'bg-[#FDF9F2] text-[#001166] border-[#001166]/40 hover:border-[#001166]';
+                    return `<button type="button" ${oos ? 'disabled' : ''} onclick="selectBuyOption(${idx})" class="px-3.5 py-1.5 rounded-full border font-bold text-xs transition ${cls} ${oos ? 'opacity-40 line-through cursor-not-allowed' : 'cursor-pointer'}">${o.name} (${o.stock})</button>`;
                 }).join('');
             } else {
                 optSection.classList.add('hidden');
@@ -2234,8 +2316,86 @@
             if (window.lucide) lucide.createIcons();
         }
 
-        // --- แท็บสินค้า & หมวดหมู่ & ศิลปิน & ชนิดสินค้า ---
+        // --- แท็บสินค้า & หมวดหมู่ & ศิลปิน & ชนิดสินค้า & ตัวเลือกลูก ---
+        function renderAdminDraftOptionsList() {
+            const container = document.getElementById('adminDraftOptionsList');
+            if (!container) return;
+            if (!adminDraftOptions.length) {
+                container.innerHTML = `<div class="text-[11px] text-[#001166]/65">หากสินค้ามีหลายตัวเลือก (เช่น เมมเบอร์ / เวอร์ชั่น) กดปุ่ม "+ เพิ่มตัวเลือก" ด้านบนได้เลยค่ะ (เพิ่มได้มากกว่า 1 ตัวเลือก)</div>`;
+                return;
+            }
+            container.innerHTML = adminDraftOptions.map((opt, idx) => `
+                <div class="grid grid-cols-12 gap-1.5 items-center bg-[#F6F0E4] p-2 rounded-xl border border-[#001166]/25">
+                    <input type="text" value="${opt.name}" oninput="adminDraftOptions[${idx}].name = this.value" placeholder="ชื่อตัวเลือก เช่น การ์ด A" class="col-span-4 px-2 py-1.5 rounded-lg bg-[#FDF9F2] border border-[#001166]/35 text-[11px]">
+                    <input type="number" min="0" step="0.01" value="${opt.price}" oninput="adminDraftOptions[${idx}].price = parseFloat(this.value || '0')" placeholder="ราคาเต็ม" class="col-span-3 px-2 py-1.5 rounded-lg bg-[#FDF9F2] border border-[#001166]/35 text-[11px]">
+                    <input type="number" min="0" step="0.01" value="${opt.depositPrice}" oninput="adminDraftOptions[${idx}].depositPrice = parseFloat(this.value || '0')" placeholder="มัดจำ" class="col-span-2 px-2 py-1.5 rounded-lg bg-[#FDF9F2] border border-[#001166]/35 text-[11px]">
+                    <input type="number" min="0" value="${opt.stock}" oninput="adminDraftOptions[${idx}].stock = parseInt(this.value || '0', 10)" placeholder="สต็อก" class="col-span-2 px-2 py-1.5 rounded-lg bg-[#FDF9F2] border border-[#001166]/35 text-[11px]">
+                    <button type="button" onclick="adminRemoveDraftOptionRow(${idx})" class="col-span-1 text-rose-600 font-bold text-center cursor-pointer">×</button>
+                </div>
+            `).join('');
+        }
+
+        function adminAddDraftOptionRow() {
+            const defaultPrice = parseFloat(document.getElementById('prodPriceInput')?.value || '0') || '';
+            const defaultDeposit = parseFloat(document.getElementById('prodDepositInput')?.value || '0') || 0;
+            adminDraftOptions.push({
+                name: '',
+                price: defaultPrice,
+                depositPrice: defaultDeposit,
+                stock: 1
+            });
+            renderAdminDraftOptionsList();
+        }
+
+        function adminRemoveDraftOptionRow(idx) {
+            adminDraftOptions.splice(idx, 1);
+            renderAdminDraftOptionsList();
+        }
+
+        function adminAddOptionToExistingProduct(productId) {
+            const prod = storeData.products.find(p => p.id === productId);
+            const nameInp = document.getElementById('newOptName_' + productId);
+            const priceInp = document.getElementById('newOptPrice_' + productId);
+            const stockInp = document.getElementById('newOptStock_' + productId);
+            if (!prod || !nameInp) return;
+
+            const optName = (nameInp.value || '').trim();
+            if (!optName) {
+                showToast('กรุณากรอกชื่อตัวเลือกสินค้าค่ะ');
+                return;
+            }
+            const optPrice = parseFloat(priceInp?.value || '') || Number(prod.price || 0);
+            const optStock = parseInt(stockInp?.value || '1', 10);
+
+            if (!Array.isArray(prod.options)) prod.options = [];
+            prod.options.push({
+                name: optName,
+                price: optPrice,
+                depositPrice: Number(prod.depositPrice || 0),
+                stock: isNaN(optStock) ? 1 : optStock
+            });
+
+            saveStoreData();
+            syncToGoogleSheet(true);
+            renderProducts();
+            renderAdminProductsTab();
+            showToast('เพิ่มตัวเลือกลูก "' + optName + '" เรียบร้อยค่ะ ♡');
+        }
+
+        function adminDeleteOptionFromProduct(productId, optIdx) {
+            const prod = storeData.products.find(p => p.id === productId);
+            if (!prod || !Array.isArray(prod.options)) return;
+            prod.options.splice(optIdx, 1);
+            saveStoreData();
+            syncToGoogleSheet(true);
+            renderProducts();
+            renderAdminProductsTab();
+            showToast('ลบตัวเลือกเรียบร้อยค่ะ');
+        }
+
         function renderAdminProductsTab() {
+            renderAdminDraftOptionsList();
+
             // หมวดหมู่
             const catList = document.getElementById('adminCategoriesList');
             const catSel = document.getElementById('prodCategorySelect');
@@ -2273,21 +2433,44 @@
                 `).join('');
             }
 
-            // รายการสินค้า
+            // รายการสินค้า + ตัวเลือกลูกแบบแคปซูล
             const prodList = document.getElementById('adminProductsList');
             if (prodList) {
-                prodList.innerHTML = storeData.products.map(p => `
-                    <div class="bg-[#F6F0E4] border border-[#001166]/30 rounded-2xl p-3 flex items-center justify-between gap-3 text-xs">
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            <img src="${p.image || 'https://placehold.co/80x80/FDF9F2/001166?text=P2S'}" class="w-12 h-12 rounded-xl object-cover border border-[#001166]/20 shrink-0 bg-white">
-                            <div class="truncate">
-                                <div class="font-bold text-[#001166] truncate">${p.name}</div>
-                                <div class="text-[11px] text-[#001166]/75">${p.artist || '-'} • ${p.productType || '-'} • ${Number(p.price).toFixed(0)} ฿ (สต็อก ${getProductTotalStock(p)})</div>
+                prodList.innerHTML = storeData.products.map(p => {
+                    const opts = Array.isArray(p.options) ? p.options : [];
+                    return `
+                        <div class="bg-[#F6F0E4] border border-[#001166]/30 rounded-2xl p-3 space-y-2.5 text-xs">
+                            <div class="flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <img src="${p.image || 'https://placehold.co/80x80/FDF9F2/001166?text=P2S'}" class="w-12 h-12 rounded-xl object-cover border border-[#001166]/20 shrink-0 bg-white">
+                                    <div class="truncate">
+                                        <div class="font-bold text-[#001166] truncate">${p.name}</div>
+                                        <div class="text-[11px] text-[#001166]/75">${p.artist || '-'} • ${p.productType || '-'} • ${Number(p.price).toFixed(0)} ฿ (สต็อกรวม ${getProductTotalStock(p)})</div>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="adminDeleteProduct('${p.id}')" class="px-3 py-1.5 rounded-xl bg-rose-100 text-rose-700 font-bold shrink-0 cursor-pointer">ลบ</button>
+                            </div>
+
+                            <!-- แสดงตัวเลือกลูกแบบแคปซูล และช่องเพิ่มตัวเลือกย่อยเพิ่มเติม -->
+                            <div class="bg-[#FDF9F2] border border-[#001166]/20 rounded-xl p-2.5 space-y-2">
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${opts.length ? opts.map((o, oIdx) => `
+                                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#001166] text-[#FDF9F2] text-[11px] font-bold">
+                                            ${o.name} (${Number(o.price || p.price).toFixed(0)}฿ • ${o.stock})
+                                            <button type="button" onclick="adminDeleteOptionFromProduct('${p.id}', ${oIdx})" class="ml-1 text-rose-200 hover:text-white cursor-pointer">×</button>
+                                        </span>
+                                    `).join('') : `<span class="text-[11px] text-[#001166]/60">ยังไม่มีตัวเลือกลูก</span>`}
+                                </div>
+                                <div class="flex flex-wrap sm:flex-nowrap gap-1.5">
+                                    <input type="text" id="newOptName_${p.id}" placeholder="ชื่อตัวเลือกย่อย..." class="flex-1 min-w-[100px] px-2.5 py-1.5 rounded-lg bg-[#F6F0E4] border border-[#001166]/35 text-[11px]">
+                                    <input type="number" id="newOptPrice_${p.id}" placeholder="ราคา (${p.price})" class="w-20 px-2 py-1.5 rounded-lg bg-[#F6F0E4] border border-[#001166]/35 text-[11px]">
+                                    <input type="number" id="newOptStock_${p.id}" value="1" min="0" placeholder="สต็อก" class="w-14 px-2 py-1.5 rounded-lg bg-[#F6F0E4] border border-[#001166]/35 text-[11px]">
+                                    <button type="button" onclick="adminAddOptionToExistingProduct('${p.id}')" class="navy-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold shrink-0 cursor-pointer">+ เพิ่ม</button>
+                                </div>
                             </div>
                         </div>
-                        <button type="button" onclick="adminDeleteProduct('${p.id}')" class="px-3 py-1.5 rounded-xl bg-rose-100 text-rose-700 font-bold shrink-0 cursor-pointer">ลบ</button>
-                    </div>
-                `).join('');
+                    `;
+                }).join('');
             }
         }
 
@@ -2369,6 +2552,15 @@
             if (artist && !storeData.artists.includes(artist)) storeData.artists.push(artist);
             if (productType && !storeData.productTypes.includes(productType)) storeData.productTypes.push(productType);
 
+            const validOptions = adminDraftOptions
+                .filter(o => (o.name || '').trim() !== '')
+                .map(o => ({
+                    name: o.name.trim(),
+                    price: Number(o.price) > 0 ? Number(o.price) : price,
+                    depositPrice: Number(o.depositPrice) >= 0 ? Number(o.depositPrice) : depositPrice,
+                    stock: Math.max(0, parseInt(o.stock || '1', 10))
+                }));
+
             storeData.products.unshift({
                 id: 'prod_' + Date.now(),
                 name,
@@ -2378,13 +2570,14 @@
                 price,
                 depositPrice,
                 allowFullPayment: true,
-                allowDepositPayment: depositPrice > 0,
+                allowDepositPayment: depositPrice > 0 || validOptions.some(o => o.depositPrice > 0),
                 stock,
                 image,
                 description,
-                options: []
+                options: validOptions
             });
 
+            adminDraftOptions = [];
             e.target.reset();
             saveStoreData();
             syncToGoogleSheet(true);
